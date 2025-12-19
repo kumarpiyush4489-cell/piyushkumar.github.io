@@ -1,15 +1,124 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import App from './App';
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Piyush Kumar | Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-const rootElement = document.getElementById('root');
-if (!rootElement) {
-  throw new Error("Could not find root element to mount to");
-}
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #ffffff;
+      color: #111;
+    }
 
-const root = ReactDOM.createRoot(rootElement);
-root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+    section {
+      min-height: 100vh;
+      padding: 80px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.9s ease;
+    }
+
+    section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h1 {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    p, li {
+      font-size: 18px;
+      line-height: 1.6;
+      max-width: 800px;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<section class="reveal">
+  <h1>Piyush Kumar</h1>
+  <p>Aspiring Product & Business Professional</p>
+</section>
+
+<section class="reveal">
+  <h2>About Me</h2>
+  <p>
+    I am a B.Com student with hands-on experience in equity markets,
+    client relationship management, and commission-based advisory roles.
+    I am currently transitioning towards data, AI, and product-driven roles.
+  </p>
+</section>
+
+<section class="reveal">
+  <h2>Work Experience</h2>
+  <p><strong>Client Relationship Manager (Freelance)</strong></p>
+  <ul>
+    <li>Managed 100+ retail and emerging HNI clients</li>
+    <li>Generated ~₹5 LPA average revenue</li>
+    <li>Achieved 30% YoY client growth</li>
+    <li>Maintained 85%+ client retention</li>
+  </ul>
+</section>
+
+<section class="reveal">
+  <h2>Skills</h2>
+  <ul>
+    <li>Client Relationship Management</li>
+    <li>Equity Markets & Risk Analysis</li>
+    <li>MS Excel (Advanced)</li>
+    <li>CRM & Data Analysis Basics</li>
+  </ul>
+</section>
+
+<section class="reveal">
+  <h2>Certifications</h2>
+  <ul>
+    <li>Data-Driven Decision Making – IIM Mumbai</li>
+    <li>Google Data Analytics Certificate</li>
+    <li>Excel Skills for Business – Macquarie University</li>
+  </ul>
+</section>
+
+<section class="reveal">
+  <h2>Why Me</h2>
+  <p>
+    I bring real-world business exposure from commission-driven environments,
+    combined with analytical thinking and continuous learning.
+    I focus on execution, not just theory.
+  </p>
+</section>
+
+<script>
+  const sections = document.querySelectorAll('.reveal');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+      }
+    });
+  }, { threshold: 0.2 });
+
+  sections.forEach(section => observer.observe(section));
+</script>
+
+</body>
+</html>
